@@ -51,7 +51,7 @@ public class JSch {
     // up-to-date servers is unchanged; the legacy tail is only used when the server offers
     // nothing else.
     config.put("kex", Util.getSystemProperty("jsch.kex",
-        "mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1,diffie-hellman-group1-sha1"));
+        "mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1,diffie-hellman-group1-sha1"));
     config.put("server_host_key", Util.getSystemProperty("jsch.server_host_key",
         "ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa,ssh-dss"));
     // CASignatureAlgorithms: specifies which algorithms are allowed for signing of certificates
@@ -81,8 +81,8 @@ public class JSch {
     config.put("lang.c2s", Util.getSystemProperty("jsch.lang", ""));
 
     config.put("dhgex_min", Util.getSystemProperty("jsch.dhgex_min", "2048"));
-    config.put("dhgex_max", Util.getSystemProperty("jsch.dhgex_max", "8192"));
-    config.put("dhgex_preferred", Util.getSystemProperty("jsch.dhgex_preferred", "3072"));
+    config.put("dhgex_max", Util.getSystemProperty("jsch.dhgex_max", "2048"));
+    config.put("dhgex_preferred", Util.getSystemProperty("jsch.dhgex_preferred", "2048"));
 
     // Match OpenSSH behavior:
     // https://github.com/openssh/openssh-portable/commit/1d5340fce24526719e32aebc4c721fc228182ace
